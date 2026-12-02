@@ -85,7 +85,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Money Wizard — Your finance command center" },
-      { name: "description", content: "A private space for your personal finances, businesses and future goals." },
+      {
+        name: "description",
+        content: "A private space for your personal finances, businesses and future goals.",
+      },
       { property: "og:title", content: "Money Wizard" },
       { property: "og:description", content: "Your personal finance command center." },
       { property: "og:type", content: "website" },
@@ -99,7 +102,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -129,8 +135,10 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <FinanceProvider>
-        <AppShell><Outlet /></AppShell>
-        <Toaster theme="dark" />
+        <AppShell>
+          <Outlet />
+        </AppShell>
+        <Toaster />
       </FinanceProvider>
     </QueryClientProvider>
   );
