@@ -14,7 +14,7 @@ export type Database = {
   }
   public: {
     Tables: {
-      accounts: {
+      mw_accounts: {
         Row: {
           data: NonNullable<Json>
           id: string
@@ -36,7 +36,7 @@ export type Database = {
         }
         Relationships: []
       }
-      bills: {
+      mw_bills: {
         Row: {
           data: NonNullable<Json>
           id: string
@@ -58,7 +58,7 @@ export type Database = {
         }
         Relationships: []
       }
-      business_assumptions: {
+      mw_business_assumptions: {
         Row: {
           data: NonNullable<Json>
           id: string
@@ -80,7 +80,7 @@ export type Database = {
         }
         Relationships: []
       }
-      business_months: {
+      mw_business_months: {
         Row: {
           data: NonNullable<Json>
           id: string
@@ -102,7 +102,7 @@ export type Database = {
         }
         Relationships: []
       }
-      business_scenarios: {
+      mw_business_scenarios: {
         Row: {
           data: NonNullable<Json>
           id: string
@@ -124,7 +124,7 @@ export type Database = {
         }
         Relationships: []
       }
-      businesses: {
+      mw_businesses: {
         Row: {
           data: NonNullable<Json>
           id: string
@@ -146,7 +146,7 @@ export type Database = {
         }
         Relationships: []
       }
-      categories: {
+      mw_categories: {
         Row: {
           data: NonNullable<Json>
           id: string
@@ -168,7 +168,7 @@ export type Database = {
         }
         Relationships: []
       }
-      dashboard_layouts: {
+      mw_dashboard_layouts: {
         Row: {
           data: NonNullable<Json>
           device: string
@@ -187,7 +187,7 @@ export type Database = {
         }
         Relationships: []
       }
-      debt_payments: {
+      mw_debt_payments: {
         Row: {
           data: NonNullable<Json>
           id: string
@@ -209,7 +209,7 @@ export type Database = {
         }
         Relationships: []
       }
-      debts: {
+      mw_debts: {
         Row: {
           data: NonNullable<Json>
           id: string
@@ -231,7 +231,7 @@ export type Database = {
         }
         Relationships: []
       }
-      expenses: {
+      mw_expenses: {
         Row: {
           data: NonNullable<Json>
           id: string
@@ -253,7 +253,7 @@ export type Database = {
         }
         Relationships: []
       }
-      goals: {
+      mw_goals: {
         Row: {
           data: NonNullable<Json>
           id: string
@@ -275,7 +275,7 @@ export type Database = {
         }
         Relationships: []
       }
-      hires: {
+      mw_hires: {
         Row: {
           data: NonNullable<Json>
           id: string
@@ -297,7 +297,7 @@ export type Database = {
         }
         Relationships: []
       }
-      income_streams: {
+      mw_income_streams: {
         Row: {
           data: NonNullable<Json>
           id: string
@@ -319,7 +319,7 @@ export type Database = {
         }
         Relationships: []
       }
-      savings_accounts: {
+      mw_savings_accounts: {
         Row: {
           data: NonNullable<Json>
           id: string

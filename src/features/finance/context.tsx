@@ -118,7 +118,7 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
       const rows = await Promise.all(
         collections.map(async (k) => {
           const { data, error } = await supabase
-            .from(k)
+            .from(`mw_${k}` as any)
             .select("data")
             .eq("user_id", user.id)
             .order("position")
@@ -136,7 +136,7 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
     if (!user) return;
     let valid = true;
     void supabase
-      .from("dashboard_layouts")
+      .from("mw_dashboard_layouts" as any)
       .select("data")
       .eq("user_id", user.id)
       .eq("device", device)
@@ -202,7 +202,7 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
     setLayoutState(l);
     if (user)
       void supabase
-        .from("dashboard_layouts")
+        .from("mw_dashboard_layouts" as any)
         .upsert({
           user_id: user.id,
           device,
