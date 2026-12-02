@@ -8,9 +8,6 @@ import {
   SlidersHorizontal,
   WandSparkles,
   ShieldCheck,
-  ArrowUpRight,
-  LogOut,
-  ChevronDown,
   Plus,
   Sparkles,
   Sun,
@@ -26,9 +23,8 @@ const nav = [
   { to: "/settings" as const, name: "Settings & Data", icon: SlidersHorizontal },
 ];
 export function AppShell({ children }: { children: ReactNode }) {
-  const { user, signOut, theme, toggleTheme } = useFinance(),
+  const { theme, toggleTheme } = useFinance(),
     location = useLocation();
-  if (["/auth", "/reset-password"].includes(location.pathname)) return <>{children}</>;
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -53,7 +49,6 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Link to={n.to}>
                 <n.icon />
                 <span>{n.name}</span>
-                {n.to === "/businesses" ? <span className="nav-count">1</span> : null}
               </Link>
             </Button>
           ))}
@@ -61,7 +56,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="sidebar-business">
           <span>MY BUSINESSES</span>
           <Link to="/businesses">
-            <span className="business-mini">CF</span>Chioma’s Fufu
+            <span className="business-mini">CF</span>Chioma's Fufu
             <span className="status-dot" />
           </Link>
         </div>
@@ -76,28 +71,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             <ShieldCheck /> Private by design
           </div>
           <div className="account-area">
-            <div className="avatar">{user ? "ME" : "MW"}</div>
+            <div className="avatar">ME</div>
             <div>
-              <strong>{user ? "My account" : "My workspace"}</strong>
-              <small>{user ? "Personal account" : "Placeholder preview"}</small>
+              <strong>My workspace</strong>
+              <small>Personal finances</small>
             </div>
-            {user ? (
-              <Button
-                variant="ghost"
-                size="icon"
-                title="Sign out"
-                aria-label="Sign out"
-                onClick={() => void signOut()}
-              >
-                <LogOut />
-              </Button>
-            ) : (
-              <Button variant="ghost" size="icon" asChild title="Sign in">
-                <Link to="/auth" aria-label="Sign in">
-                  <ArrowUpRight />
-                </Link>
-              </Button>
-            )}
           </div>
         </div>
       </aside>
@@ -120,17 +98,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Button>
             <span className="preview-label">
               <span className="status-dot" />
-              {user ? "Private workspace" : "Placeholder data"}
+              Private workspace
             </span>
-            {user ? (
-              <span className="top-avatar">ME</span>
-            ) : (
-              <Button variant="ghost" size="sm" asChild>
-                <Link to="/auth">
-                  Sign in <ArrowUpRight />
-                </Link>
-              </Button>
-            )}
+            <span className="top-avatar">ME</span>
           </div>
         </header>
         <main className="page-content">{children}</main>
@@ -184,7 +154,6 @@ export function PageHeading({
         <Link to="/calendar" className="month-selector">
           <CalendarDays />
           December 2026
-          <ChevronDown />
         </Link>
         <div className="period-toggle">
           {(["Month", "Year"] as const).map((p) => (
@@ -205,8 +174,8 @@ export function PageHeading({
   );
 }
 export function EmptyWorkspace() {
-  const { user, data, save } = useFinance();
-  if (!user || data.accounts.length + data.businesses.length + data.income_streams.length > 0)
+  const { data, save } = useFinance();
+  if (data.accounts.length + data.businesses.length + data.income_streams.length > 0)
     return null;
   return (
     <div className="empty-workspace">

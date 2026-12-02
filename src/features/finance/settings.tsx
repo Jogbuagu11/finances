@@ -1,13 +1,10 @@
 import { useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import {
   Download,
   Upload,
   FileJson,
   ShieldCheck,
-  LogOut,
   Sparkles,
-  ArrowUpRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -16,7 +13,7 @@ import { PageHeading } from "./shell";
 import { RecordManager } from "./editor";
 import { demo, collections, validateBundle } from "./model";
 export function SettingsPage() {
-  const { data, user, save, signOut, saving } = useFinance();
+  const { data, save, saving } = useFinance();
   const input = useRef<HTMLInputElement>(null);
   const [error, setError] = useState("");
   function download(value: unknown, name: string) {
@@ -49,11 +46,7 @@ export function SettingsPage() {
       <PageHeading title="Settings & data" subtitle="Your space, your numbers, your way." />
       <section className="settings-section">
         <h2>Your data, all together</h2>
-        <p>
-          {user
-            ? "A private backup of your whole financial picture."
-            : "You’re exploring placeholder data. Sign in to save your own financial picture."}
-        </p>
+        <p>A private backup of your whole financial picture.</p>
         <div className="data-actions">
           <Button variant="wizard" onClick={() => download(data, "money-wizard-backup.json")}>
             <Download />
@@ -95,7 +88,7 @@ export function SettingsPage() {
           Download import template
         </Button>
         <p className="settings-label">
-          {collections.reduce((v, k) => v + data[k].length, 0)} records · 14 connected collections ·
+          {collections.reduce((v, k) => v + data[k].length, 0)} records · 16 connected collections ·
           JSON format
         </p>
       </section>
@@ -105,33 +98,11 @@ export function SettingsPage() {
         <RecordManager />
       </section>
       <section className="settings-section">
-        <h2>Account & privacy</h2>
+        <h2>Privacy</h2>
         <p>
-          <ShieldCheck size={15} className="inline" /> Your saved finances are visible only to your
-          signed-in account.
+          <ShieldCheck size={15} className="inline" /> Your finances are stored securely and visible
+          only to you.
         </p>
-        <div className="settings-account">
-          <div>
-            <strong>{user ? "Signed in" : "Placeholder workspace"}</strong>
-            <small>
-              {user
-                ? "Email account · no profile data"
-                : "Nothing in this preview is your real financial data."}
-            </small>
-          </div>
-          {user ? (
-            <Button variant="outline" onClick={() => void signOut()}>
-              <LogOut />
-              Sign out
-            </Button>
-          ) : (
-            <Button variant="wizard" asChild>
-              <Link to="/auth">
-                Sign in <ArrowUpRight />
-              </Link>
-            </Button>
-          )}
-        </div>
       </section>
     </>
   );
