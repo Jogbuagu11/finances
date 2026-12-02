@@ -29,7 +29,7 @@ import { businessProjection, active, num, text, dollars, type Entry } from "./mo
 import { toast } from "sonner";
 export function BusinessPage() {
   const { data, save, upsert, period } = useFinance();
-  const [selected, setSelected] = useState("fufu"),
+  const [selected, setSelected] = useState(""),
     [notes, setNotes] = useState(""),
     [view, setView] = useState<"plan" | "actuals">("plan");
   const business =
