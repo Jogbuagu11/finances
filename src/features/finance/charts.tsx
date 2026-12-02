@@ -11,6 +11,9 @@ import {
   PieChart,
   Pie,
   Cell,
+  LineChart,
+  Line,
+  Legend,
 } from "recharts";
 import { dollars } from "./model";
 export const chartColors = [
@@ -181,6 +184,60 @@ export function BusinessChart({
               maxBarSize={16}
             />
           </BarChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  );
+}
+export function PlanVsActualChart({
+  rows,
+  metric,
+}: {
+  rows: { month: string; planA: number; planB: number; actual: number | null }[];
+  metric: string;
+}) {
+  return (
+    <div className="chart-scroll">
+      <div className="chart-wrap">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={rows} margin={{ left: -18, top: 10, right: 5 }}>
+            <CartesianGrid stroke="var(--chart-grid)" vertical={false} strokeDasharray="3 5" />
+            <XAxis dataKey="month" tickLine={false} axisLine={false} />
+            <YAxis
+              tickFormatter={(v) => `$${Number(v) / 1000}k`}
+              axisLine={false}
+              tickLine={false}
+            />
+            <Tooltip content={<Tip />} />
+            <Legend />
+            <Line
+              type="monotone"
+              dataKey="planA"
+              name="$500/day plan"
+              stroke="var(--purple)"
+              strokeWidth={2}
+              strokeDasharray="5 5"
+              dot={false}
+            />
+            <Line
+              type="monotone"
+              dataKey="planB"
+              name="$1,000/day plan"
+              stroke="var(--amber)"
+              strokeWidth={2}
+              strokeDasharray="5 5"
+              dot={false}
+            />
+            <Line
+              type="monotone"
+              dataKey="actual"
+              name={`Actual ${metric}`}
+              stroke="var(--positive)"
+              strokeWidth={3}
+              dot={{ r: 4, fill: "var(--positive)" }}
+              connectNulls={false}
+            />
+          </LineChart>
         </ResponsiveContainer>
       </div>
     </div>

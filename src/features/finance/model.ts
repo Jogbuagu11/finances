@@ -13,6 +13,8 @@ export const collections = [
   "business_months",
   "business_assumptions",
   "hires",
+  "business_daily_sales",
+  "business_actuals",
 ] as const;
 export type Collection = (typeof collections)[number];
 export type Entry = {
@@ -280,6 +282,8 @@ export const demo: FinanceData = {
       schedule: "Weekday lunch service",
     },
   ],
+  business_daily_sales: [],
+  business_actuals: [],
 };
 export function businessProjection(data: FinanceData, business: Entry, scenarioId?: string) {
   const a = data.business_assumptions.find((e) => e.business_id === business.id) ?? {

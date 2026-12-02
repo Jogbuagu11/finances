@@ -28,6 +28,8 @@ const empty = (): FinanceData => ({
   business_months: [],
   business_assumptions: [],
   hires: [],
+  business_daily_sales: [],
+  business_actuals: [],
 });
 export const defaultCards = [
   "cashflow",

@@ -341,6 +341,50 @@ export type Database = {
         }
         Relationships: []
       }
+      mw_business_daily_sales: {
+        Row: {
+          data: NonNullable<Json>
+          id: string
+          position: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          data?: NonNullable<Json>
+          id: string
+          position?: number
+          user_id: string
+        }
+        Update: {
+          data?: NonNullable<Json>
+          id?: string
+          position?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      mw_business_actuals: {
+        Row: {
+          data: NonNullable<Json>
+          id: string
+          position: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          data?: NonNullable<Json>
+          id: string
+          position?: number
+          user_id: string
+        }
+        Update: {
+          data?: NonNullable<Json>
+          id?: string
+          position?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
