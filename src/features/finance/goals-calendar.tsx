@@ -162,7 +162,7 @@ export function CalendarPage() {
       <Button
         key={e.id}
         variant="ghost"
-        className={`calendar-event ${e.business_id ? "business-event" : ""} ${e["paid"] ? "paid-event" : ""}`}
+        className={`calendar-event ${e["event"] === "payday" ? "payday-event" : ""} ${e.business_id ? "business-event" : ""} ${e["paid"] ? "paid-event" : ""}`}
         title={`${e.name} · ${dollars(num(e, "amount"))}`}
         onClick={() => {
           if (e["event"] === "bill" && !e["paid"] && window.confirm(`Mark ${e.name} as paid?`))
@@ -209,7 +209,11 @@ export function CalendarPage() {
       <div className="calendar-legend">
         <span>
           <i className="legend-dot" />
-          Personal
+          Personal bills
+        </span>
+        <span>
+          <i className="legend-dot mint-dot" />
+          Income
         </span>
         <span>
           <i className="legend-dot purple-dot" />
