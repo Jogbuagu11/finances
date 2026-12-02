@@ -147,8 +147,9 @@ export function CalendarPage() {
     month = start.getMonth();
   const days = new Date(year, month + 1, 0).getDate(),
     before = start.getDay();
+  const incomeIds = new Set(active(data.income_streams).map((e) => e.id));
   const events: Entry[] = [
-    ...active(data.bills).map((e) => ({ ...e, event: "bill" })),
+    ...active(data.bills).filter((e) => !e.name?.toLowerCase().includes("paycheck")).map((e) => ({ ...e, event: "bill" })),
     ...active(data.income_streams).map((e) => ({ ...e, event: "payday" })),
   ]
     .filter((e) => {
