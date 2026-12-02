@@ -59,6 +59,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="business-mini">CF</span>Chioma's Fufu
             <span className="status-dot" />
           </Link>
+          <Link to="/businesses">
+            <span className="business-mini">IH</span>IHNM
+            <span className="status-dot" />
+          </Link>
         </div>
         <div className="sidebar-bottom">
           <div className="sidebar-note">
