@@ -25,7 +25,7 @@ import { PageHeading, EmptyWorkspace } from "./shell";
 import { FinanceCard, Summary, Debts } from "./dashboard";
 import { EditButton, templates } from "./editor";
 import { BusinessChart, PlanVsActualChart } from "./charts";
-import { businessProjection, active, num, text, dollars, type Entry } from "./model";
+import { businessProjection, active, num, text, dollars, fmtDate, type Entry } from "./model";
 import { toast } from "sonner";
 export function BusinessPage() {
   const { data, save, upsert, period } = useFinance();
@@ -116,7 +116,7 @@ export function BusinessPage() {
             <h2>{business.name}</h2>
             <p>
               <span className="status-dot" /> {text(business, "status", "Planning")} · Opens{" "}
-              {text(business, "date")}
+              {fmtDate(text(business, "date"))}
             </p>
           </div>
           <EditButton collection="businesses" entry={business} />
@@ -204,7 +204,7 @@ export function BusinessPage() {
         >
           <div className="assumption-grid">
             {[
-              ["Opening date", text(business, "date")],
+              ["Opening date", fmtDate(text(business, "date"))],
               ["Days open / week", num(a, "days")],
               ["Hours / day", num(a, "hours")],
               ["Average ticket", dollars(num(a, "ticket"))],
@@ -369,7 +369,7 @@ export function BusinessPage() {
                   return (
                     <tr key={i}>
                       <td>{i + 1}</td>
-                      <td>{date.toISOString().slice(0, 10)}</td>
+                      <td>{fmtDate(date.toISOString().slice(0, 10))}</td>
                       <td>{dollars(sales)}</td>
                       <td>{Math.round(sales / Math.max(1, num(a, "ticket", 20)))}</td>
                       <td>{dollars(revenue)}</td>
@@ -467,7 +467,7 @@ export function BusinessPage() {
               <div>
                 {e.name}
                 <small>
-                  {text(e, "date")} · Paid from {text(e, "paid_from", "Business")}
+                  {fmtDate(text(e, "date"))} · Paid from {text(e, "paid_from", "Business")}
                 </small>
                 <small>{e["repaid"] ? "Repaid to owner" : "Not yet repaid to owner"}</small>
               </div>
@@ -787,7 +787,7 @@ function ActualsSection({
             {dailySales.slice(-10).reverse().map((s) => (
               <div className="overhead-row" key={s.id}>
                 <div>
-                  <span>{text(s, "date")}</span>
+                  <span>{fmtDate(text(s, "date"))}</span>
                   <small>
                     {num(s, "orders")} orders · {text(s, "notes")}
                   </small>

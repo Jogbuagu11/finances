@@ -24,6 +24,7 @@ import {
   dollars,
   active,
   payBill,
+  fmtDate,
   type Entry,
 } from "./model";
 export function GoalsPage() {
@@ -112,10 +113,7 @@ export function GoalsPage() {
                 <div>
                   <small>Target month</small>
                   <strong>
-                    {new Date(`${text(g, "date", "2027-12-01")}T12:00:00`).toLocaleString("en-US", {
-                      month: "short",
-                      year: "numeric",
-                    })}
+                    {fmtDate(text(g, "date", "2027-12-01"))}
                   </strong>
                 </div>
                 <div>
@@ -254,11 +252,7 @@ export function CalendarPage() {
         {events.map((e) => (
           <article className="calendar-list-item" key={e.id}>
             <h3>
-              {new Date(`${text(e, "date")}T12:00:00`).toLocaleDateString("en-US", {
-                weekday: "long",
-                month: "short",
-                day: "numeric",
-              })}
+              {fmtDate(text(e, "date"))}
             </h3>
             {eventButton(e)}
             <small className="muted">

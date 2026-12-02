@@ -45,6 +45,7 @@ import {
   utilizationTone,
   payBill,
   businessProjection,
+  fmtDate,
   type Entry,
 } from "./model";
 export function Summary({
@@ -457,7 +458,7 @@ function Income() {
               <small>
                 {r.entry.business_id || data.businesses.some((b) => b.id === r.entry.id)
                   ? "Owner pay · monthly"
-                  : `${text(r.entry, "frequency", "Monthly")} · next ${text(r.entry, "date").slice(5)}`}
+                  : `${text(r.entry, "frequency", "Monthly")} · next ${fmtDate(text(r.entry, "date"))}`}
               </small>
             </div>
             <strong>{dollars(r.value * factor)}</strong>
@@ -595,7 +596,7 @@ export function ThisMonth() {
                 .toLocaleString("en-US", { month: "short" })
                 .toUpperCase()}
             </small>
-            <strong>{text(b, "date").slice(8)}</strong>
+            <strong>{String(new Date(`${text(b, "date", "2026-12-01")}T12:00:00`).getDate()).padStart(2, "0")}</strong>
           </div>
           <div className="bill-copy">
             <strong>{b.name}</strong>

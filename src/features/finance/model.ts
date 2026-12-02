@@ -41,6 +41,11 @@ export const num = (e: Entry, k: string, fallback = 0) =>
 export const text = (e: Entry, k: string, fallback = "") =>
   typeof e[k] === "string" ? e[k] : fallback;
 export const active = (items: Entry[]) => items.filter((e) => !e.archived);
+export const fmtDate = (iso: string) => {
+  const d = new Date(`${iso}T12:00:00`);
+  if (isNaN(d.getTime())) return iso;
+  return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}/${d.getFullYear()}`;
+};
 export const demo: FinanceData = {
   accounts: [{ id: "checking", name: "Everyday checking", balance: 4000 }],
   income_streams: [
@@ -333,7 +338,7 @@ export function businessProjection(data: FinanceData, business: Entry, scenarioI
     const net = revenue * margin - fixed - labor - owner;
     return {
       month: date.toLocaleString("en-US", { month: "short" }),
-      date: date.toISOString().slice(0, 10),
+      date: fmtDate(date.toISOString().slice(0, 10)),
       sales,
       revenue,
       costs: revenue * (1 - margin),

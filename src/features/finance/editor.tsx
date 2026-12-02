@@ -3,7 +3,7 @@ import { Plus, Pencil, Archive, Trash2, ArrowUp, ArrowDown, RotateCcw } from "lu
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useFinance } from "./context";
-import { dollars, text, type Collection, type Entry } from "./model";
+import { dollars, text, fmtDate, type Collection, type Entry } from "./model";
 import { toast } from "sonner";
 export const labels: Record<string, string> = {
   amount: "Amount",
@@ -446,7 +446,7 @@ export function RecordManager() {
               <small>
                 {e.archived
                   ? "Archived"
-                  : text(e, "date") || text(e, "frequency") || text(e, "category") || "Active"}
+                  : (text(e, "date") ? fmtDate(text(e, "date")) : "") || text(e, "frequency") || text(e, "category") || "Active"}
               </small>
             </div>
             <span>
