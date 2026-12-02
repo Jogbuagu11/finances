@@ -628,7 +628,9 @@ export function ThisMonth() {
 }
 export function Debts({ businessId }: { businessId?: string }) {
   const { data, save, period } = useFinance();
-  const rows = active(data.debts).filter((e) => !businessId || e.business_id === businessId);
+  const rows = active(data.debts).filter((e) =>
+    businessId ? e.business_id === businessId : !e.business_id,
+  );
   return (
     <FinanceCard
       {...(!businessId ? { id: "debts" } : {})}
