@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application conventions
+- Finance domain calculations live in the shared finance model; all pages derive balances and projections from the same collections to prevent divergent totals.
+- Public pages display explicitly labeled fake preview data; authenticated browser reads use the generated client with owner-scoped RLS, and real data is never in public loaders or server metadata.
+- Store financial concepts in separate owner-scoped tables with JSON payloads and ordered IDs; save/import through the security-invoker atomic bundle RPC to keep all collections consistent.
+- Persist dashboard arrangements in independent device-scoped rows, not a user profile, so login-only accounts retain the requested layouts.
+- Initialize placeholder records only through explicit user actions; never insert demo data on page load.
