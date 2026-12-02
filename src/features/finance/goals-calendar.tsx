@@ -162,7 +162,7 @@ export function CalendarPage() {
       <Button
         key={e.id}
         variant="ghost"
-        className={`calendar-event ${e["event"] === "payday" ? "payday-event" : ""} ${e.business_id ? "business-event" : ""} ${e["paid"] ? "paid-event" : ""}`}
+        className={`calendar-event ${e["event"] === "payday" ? "payday-event" : ""} ${e.business_id === "biz-chiomas-fufu" ? "business-event" : ""} ${e.business_id === "ihnm" ? "ihnm-event" : ""} ${e["paid"] ? "paid-event" : ""}`}
         title={`${e.name} · ${dollars(num(e, "amount"))}`}
         onClick={() => {
           if (e["event"] === "bill" && !e["paid"] && window.confirm(`Mark ${e.name} as paid?`))
@@ -217,7 +217,11 @@ export function CalendarPage() {
         </span>
         <span>
           <i className="legend-dot purple-dot" />
-          Business
+          Chioma's Fufu
+        </span>
+        <span>
+          <i className="legend-dot amber-dot" />
+          IHNM
         </span>
         <span>
           {events.length} upcoming dates ·{" "}

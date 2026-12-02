@@ -1597,6 +1597,10 @@
   background: color-mix(in oklch, var(--purple) 12%, var(--card));
   color: var(--purple);
 }
+.calendar-event.ihnm-event {
+  background: color-mix(in oklch, var(--amber) 15%, var(--card));
+  color: var(--amber);
+}
 .calendar-event.paid-event {
   opacity: 0.4;
 }
